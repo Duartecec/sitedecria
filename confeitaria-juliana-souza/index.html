@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juliana Souza — Bolos e Doces Gourmet</title>
+    <meta name="description" content="Confeitaria gourmet artesanal. Bolos e doces para celebrações especiais com elegância, carinho e exclusividade.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           IDENTIDADE VISUAL — Juliana Souza
+           ========================================== */
+        :root {
+            /* Paleta de cores */
+            --azul-principal: #38577F;
+            --creme: #EFE0CF;
+            --dourado: #D5A044;
+            --rosa: #E9A1AD;
+            --grafite: #222222;
+            --branco: #FFFFFF;
+
+            /* Tipografia */
+            --fonte-logo: 'Playfair Display', serif;
+            --fonte-titulos: 'Playfair Display', serif;
+            --fonte-corpo: 'Montserrat', sans-serif;
+
+            /* Espaçamentos */
+            --max-container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-corpo);
+            background-color: var(--creme);
+            color: var(--grafite);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           UTILITÁRIOS
+           ========================================== */
+        .container {
+            max-width: var(--max-container);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .subtitulo {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5rem;
+            color: var(--azul-principal);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .descricao-secao {
+            text-align: center;
+            color: var(--grafite);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            font-weight: 300;
+        }
+
+        .acento-dourado {
+            display: inline-block;
+            width: 60px;
+            height: 4px;
+            background: var(--dourado);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: var(--fonte-corpo);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-dourado {
+            background: var(--dourado);
+            color: var(--grafite);
+        }
+
+        .btn-dourado:hover {
+            background: #c48f3a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(213, 160, 68, 0.4);
+        }
+
+        .btn-azul {
+            background: var(--azul-principal);
+            color: var(--branco);
+        }
+
+        .btn-azul:hover {
+            background: #2e4766;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(56, 87, 127, 0.4);
+        }
+
+        .btn-branco {
+            background: var(--branco);
+            color: var(--azul-principal);
+            border: 2px solid var(--azul-principal);
+        }
+
+        .btn-branco:hover {
+            background: var(--azul-principal);
+            color: var(--branco);
+        }
+
+        /* ==========================================
+           CÍRCULOS DECORATIVOS (elemento gráfico)
+           ========================================== */
+        .circulo-decorativo {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .circulo-azul {
+            width: 300px;
+            height: 300px;
+            background: var(--azul-principal);
+            top: -100px;
+            left: -100px;
+        }
+
+        .circulo-rosa {
+            width: 200px;
+            height: 200px;
+            background: var(--rosa);
+            bottom: -80px;
+            right: -80px;
+        }
+
+        .circulo-dourado {
+            width: 150px;
+            height: 150px;
+            background: var(--dourado);
+            top: 20%;
+            right: 10%;
+        }
+
+        /* ==========================================
+           HEADER / NAVEGAÇÃO
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(239, 224, 207, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(213, 160, 68, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: var(--max-container);
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--fonte-logo);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azul-principal);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            font-style: italic;
+        }
+
+        .logo span {
+            color: var(--dourado);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--grafite);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--azul-principal);
+        }
+
+        .nav-cta {
+            background: var(--azul-principal);
+            color: var(--branco) !important;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .nav-cta:hover {
+            background: #2e4766;
+            color: var(--branco) !important;
+        }
+
+        .menu-mobile {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--grafite);
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           HERO
+           ========================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--creme) 0%, #f7ede0 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-family: var(--fonte-logo);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--azul-principal);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--dourado);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--grafite);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================
+           SOBRE
+           ========================================== */
+        .sobre {
+            background: var(--branco);
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-texto h2 {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5rem;
+            color: var(--azul-principal);
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-texto p {
+            color: var(--grafite);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .sobre-destaque {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .sobre-destaque span {
+            width: 12px;
+            height: 12px;
+            background: var(--dourado);
+            border-radius: 50%;
+        }
+
+        .sobre-imagem {
+            position: relative;
+        }
+
+        .sobre-imagem img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(34, 34, 34, 0.15);
+            border: 8px solid var(--creme);
+        }
+
+        .badge-artesanal {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--dourado);
+            color: var(--grafite);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-family: var(--fonte-titulos);
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(213, 160, 68, 0.4);
+            z-index: 2;
+        }
+
+        /* ==========================================
+           CARDÁPIO / PRODUTOS
+           ========================================== */
+        .cardapio {
+            background: var(--creme);
+        }
+
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .categoria-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: 2px solid var(--azul-principal);
+            background: transparent;
+            color: var(--azul-principal);
+            font-family: var(--fonte-corpo);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .categoria-btn.active,
+        .categoria-btn:hover {
+            background: var(--azul-principal);
+            color: var(--branco);
+        }
+
+        .grade-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .produto-card {
+            background: var(--branco);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(34, 34, 34, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(213, 160, 68, 0.2);
+        }
+
+        .produto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(34, 34, 34, 0.12);
+        }
+
+        .produto-imagem {
+            height: 220px;
+            background: var(--creme);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .produto-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .produto-card:hover .produto-imagem img {
+            transform: scale(1.05);
+        }
+
+        .produto-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--dourado);
+            color: var(--grafite);
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+        }
+
+        .produto-info h3 {
+            font-family: var(--fonte-titulos);
+            font-size: 1.4rem;
+            color: var(--azul-principal);
+            margin-bottom: 0.5rem;
+        }
+
+        .produto-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .produto-preco {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .preco {
+            font-family: var(--fonte-titulos);
+            font-size: 1.3rem;
+            color: var(--azul-principal);
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           GALERIA / CELEBRAÇÕES
+           ========================================== */
+        .galeria {
+            background: var(--branco);
+        }
+
+        .grade-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .galeria-item {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(34, 34, 34, 0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        .galeria-overlay span {
+            color: var(--branco);
+            font-family: var(--fonte-titulos);
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================
+           DEPOIMENTOS
+           ========================================== */
+        .depoimentos {
+            background: linear-gradient(135deg, var(--azul-principal) 0%, #2e4766 100%);
+            color: var(--branco);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .depoimentos::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: var(--rosa);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .depoimentos .subtitulo,
+        .depoimentos .descricao-secao {
+            color: var(--branco);
+            position: relative;
+            z-index: 1;
+        }
+
+        .grade-depoimentos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .depoimento {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .depoimento p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .autor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .foto-autor {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--dourado);
+            object-fit: cover;
+        }
+
+        .autor-info h4 {
+            font-family: var(--fonte-titulos);
+            font-size: 1rem;
+            color: var(--branco);
+            margin-bottom: 0.2rem;
+        }
+
+        .autor-info span {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ==========================================
+           CONTATO
+           ========================================== */
+        .contato {
+            background: var(--creme);
+        }
+
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contato-info h2 {
+            font-family: var(--fonte-titulos);
+            font-size: 2.5rem;
+            color: var(--azul-principal);
+            margin-bottom: 1.5rem;
+        }
+
+        .contato-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contato-icone {
+            width: 40px;
+            height: 40px;
+            background: var(--dourado);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contato-texto h4 {
+            font-family: var(--fonte-titulos);
+            font-size: 1.1rem;
+            color: var(--azul-principal);
+            margin-bottom: 0.25rem;
+        }
+
+        .contato-texto p {
+            color: var(--grafite);
+            font-size: 0.95rem;
+        }
+
+        .contato-form {
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(34, 34, 34, 0.1);
+            border: 1px solid rgba(213, 160, 68, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--azul-principal);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--fonte-corpo);
+            font-size: 1rem;
+            background: var(--creme);
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--dourado);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            background: var(--grafite);
+            color: var(--branco);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: var(--fonte-logo);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dourado);
+            text-decoration: none;
+            font-style: italic;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--fonte-titulos);
+            font-size: 1.1rem;
+            color: var(--dourado);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--branco);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--branco);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--dourado);
+            color: var(--grafite);
+            transform: translateY(-3px);
+        }
+
+        /* ==========================================
+           RESPONSIVIDADE
+           ========================================== */
+        @media (max-width: 900px) {
+            .sobre-grid,
+            .contato-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-container {
+                padding: 1rem 2rem;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(239, 224, 207, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid rgba(213, 160, 68, 0.3);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-mobile {
+                display: block;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 4rem 0;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+
+            .sobre-imagem img {
+                border-width: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navegação -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Juliana<span>Souza</span></a>
+            <button class="menu-mobile" id="menuMobile">☰</button>
+            <nav>
+                <ul id="navList">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#galeria">Celebrações</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#contato" class="nav-cta">Fazer Orçamento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="circulo-decorativo circulo-azul"></div>
+        <div class="circulo-decorativo circulo-rosa"></div>
+        <div class="hero-content">
+            <h1>Doces momentos,<br><span>feitos com carinho.</span></h1>
+            <p>Confeitaria gourmet artesanal para celebrações especiais. Elegância, delicadeza e exclusividade em cada detalhe.</p>
+            <div class="hero-ctas">
+                <a href="#cardapio" class="btn btn-dourado">Ver Cardápio</a>
+                <a href="#contato" class="btn btn-azul">Fazer Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <div class="circulo-decorativo circulo-dourado" style="top: 10%; right: -50px;"></div>
+            <h2 class="subtitulo">Sobre a Juliana Souza</h2>
+            <div class="acento-dourado"></div>
+            <p class="descricao-secao">Bolos e doces gourmet produzidos com ingredientes selecionados, muito carinho e a sofisticação que sua celebração merece.</p>
+            <div class="sobre-grid">
+                <div class="sobre-texto">
+                    <h2>Artesanal, sofisticado e feito para você</h2>
+                    <p>Cada peça é pensada para transformar momentos especiais em memórias inesquecíveis. Do primeiro bocado à última fatia, valorizamos a estética, o sabor e a delicadeza de uma confeitaria verdadeiramente gourmet.</p>
+                    <p>Nosso posicionamento é simples: unir a produção artesanal com a elegância que ocasiões especiais pedem. Seja um aniversário, um casamento ou um gesto de carinho, estamos aqui para tornar sua celebração ainda mais doce.</p>
+                    <div class="sobre-destaque">
+                        <span></span>
+                        <span style="font-weight: 600;">Feito com carinho, entregue com elegância.</span>
+                    </div>
+                </div>
+                <div class="sobre-imagem">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bolo gourmet decorado">
+                    <div class="badge-artesanal">Artesanal & Gourmet</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section class="cardapio" id="cardapio">
+        <div class="container">
+            <h2 class="subtitulo">Cardápio</h2>
+            <div class="acento-dourado"></div>
+            <p class="descricao-secao">Bolos, doces e sobremesas para qualquer celebração. Tudo feito sob encomenda, com atenção a cada detalhe.</p>
+
+            <div class="categorias">
+                <button class="categoria-btn active" data-categoria="todos">Todos</button>
+                <button class="categoria-btn" data-categoria="bolos">Bolos</button>
+                <button class="categoria-btn" data-categoria="doces">Doces Gourmet</button>
+                <button class="categoria-btn" data-categoria="celebracao">Celebrações</button>
+            </div>
+
+            <div class="grade-produtos" id="gradeProdutos">
+                <!-- Bolos -->
+                <div class="produto-card" data-categoria="bolos">
+                    <div class="produto-imagem">
+                        <img src="https://images.unsplash.com/photo-1574869476722-677bf673e063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bolo de celebração">
+                        <span class="produto-tag">Bolo</span>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Bolo de Aniversário Gourmet</h3>
+                        <p>Camadas macias, recheio cremoso e decoração personalizada para sua celebração.</p>
+                        <div class="produto-preco">
+                            <span class="preco">A partir de R$ 180,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doces -->
+                <div class="produto-card" data-categoria="doces">
+                    <div class="produto-imagem">
+                        <img src="https://images.unsplash.com/photo-1558961239-e9fbf2964765?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Doces finos">
+                        <span class="produto-tag">Doces</span>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Caixa de Doces Finos</h3>
+                        <p>Seleção de brigadeiros, beijinhos e trufas em embalagem elegante para presentear.</p>
+                        <div class="produto-preco">
+                            <span class="preco">A partir de R$ 95,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Celebrações -->
+                <div class="produto-card" data-categoria="celebracao">
+                    <div class="produto-imagem">
+                        <img src="https://images.unsplash.com/photo-1515834207060-3563e1b5813c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mesa de doces">
+                        <span class="produto-tag">Celebração</span>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Mesa de Doces para Eventos</h3>
+                        <p>Doces, bolos e guloseimas organizados com sofisticação para casamentos e festas.</p>
+                        <div class="produto-preco">
+                            <span class="preco">Sob consulta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bolo -->
+                <div class="produto-card" data-categoria="bolos">
+                    <div class="produto-imagem">
+                        <img src="https://images.unsplash.com/photo-1550751722-4c062d5fbb44?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bolo de noiva">
+                        <span class="produto-tag">Bolo</span>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Bolo de Noiva / Casamento</h3>
+                        <p>Elegância e sabor para o seu grande dia, com acabamento impecável.</p>
+                        <div class="produto-preco">
+                            <span class="preco">Sob consulta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doces -->
+                <div class="produto-card" data-categoria="doces">
+                    <div class="produto-imagem">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cupcakes">
+                        <span class="produto-tag">Doces</span>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Cupcakes Decorados</h3>
+                        <p>Unidades individuais com cobertura artesanal e decoração delicada.</p>
+                        <div class="produto-preco">
+                            <span class="preco">A partir de R$ 12,00/un</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Celebrações -->
+                <div class="produto-card" data-categoria="celebracao">
+                    <div class="produto-imagem">
+                        <img src="https://images.unsplash.com/photo-1551214012-84f95e9e862e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kit presente">
+                        <span class="produto-tag">Celebração</span>
+                    </div>
+                    <div class="produto-info">
+                        <h3>Kit Presente Gourmet</h3>
+                        <p>Caixa sofisticada com seleção de doces para surpreender alguém especial.</p>
+                        <div class="produto-preco">
+                            <span class="preco">A partir de R$ 120,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria / Celebrações -->
+    <section class="galeria" id="galeria">
+        <div class="container">
+            <h2 class="subtitulo">Celebrações</h2>
+            <div class="acento-dourado"></div>
+            <p class="descricao-secao">Momentos especiais merecem lembranças doces. Veja algumas de nossas criações.</p>
+            <div class="grade-galeria">
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1514403778947-fb675118d399?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebração">
+                    <div class="galeria-overlay"><span>Bolo de aniversário</span></div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1530323882037-6278892e1e80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebração">
+                    <div class="galeria-overlay"><span>Doces finos</span></div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1511600379167-0b1420198f5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebração">
+                    <div class="galeria-overlay"><span>Mesa de doces</span></div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebração">
+                    <div class="galeria-overlay"><span>Cupcakes</span></div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1550751722-4c062d5fbb44?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebração">
+                    <div class="galeria-overlay"><span>Bolo de casamento</span></div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1563762387-25688578315b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Celebração">
+                    <div class="galeria-overlay"><span>Presente gourmet</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="depoimentos">
+        <div class="container">
+            <h2 class="subtitulo">O que dizem nossos clientes</h2>
+            <div class="acento-dourado" style="background: var(--dourado);"></div>
+            <p class="descricao-secao">Confira o que falam sobre a Juliana Souza — Bolos e Doces Gourmet.</p>
+            <div class="grade-depoimentos">
+                <div class="depoimento">
+                    <p>"O bolo ficou perfeitamente igual ao que sonhei. Sabor incrível e apresentação impecável. Recomendo de olhos fechados!"</p>
+                    <div class="autor">
+                        <img src="https://i.pravatar.cc/150?u=1" alt="Cliente" class="foto-autor">
+                        <div class="autor-info">
+                            <h4>Ana Carolina</h4>
+                            <span>Aniversário</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento">
+                    <p>"Delicadeza em cada detalhe. Os doces finos fizeram sucesso na minha festa. Obrigada, Juliana!"</p>
+                    <div class="autor">
+                        <img src="https://i.pravatar.cc/150?u=2" alt="Cliente" class="foto-autor">
+                        <div class="autor-info">
+                            <h4>Mariana Silva</h4>
+                            <span>Chá de bebê</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento">
+                    <p":"Sabor, elegância e atendimento excepcional. O bolo de casamento estava além do esperado."</p>
+                    <div class="autor">
+                        <img src="https://i.pravatar.cc/150?u=3" alt="Cliente" class="foto-autor">
+                        <div class="autor-info">
+                            <h4>Lucas & Fernanda</h4>
+                            <span>Casamento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato" id="contato">
+        <div class="container">
+            <div class="contato-grid">
+                <div class="contato-info">
+                    <h2>Vamos fazer seu momento doce?</h2>
+                    <div class="acento-dourado" style="margin-bottom: 2rem;"></div>
+                    <p style="color: var(--grafite); margin-bottom: 2rem; font-size: 1.1rem;">Entre em contato para orçamentos, pedidos sob encomenda ou dúvidas sobre nossos produtos.</p>
+
+                    <div class="contato-item">
+                        <div class="contato-icone">✉</div>
+                        <div class="contato-texto">
+                            <h4>E-mail</h4>
+                            <p>contato@julianasouza.com.br</p>
+                        </div>
+                    </div>
+
+                    <div class="contato-item">
+                        <div class="contato-icone">📱</div>
+                        <div class="contato-texto">
+                            <h4>WhatsApp</h4>
+                            <p>(11) 99999-9999</p>
+                        </div>
+                    </div>
+
+                    <div class="contato-item">
+                        <div class="contato-icone">📍</div>
+                        <div class="contato-texto">
+                            <h4>Endereço</h4>
+                            <p>São Paulo, SP — delivery para toda a região</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links" style="margin-top: 2rem;">
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+
+                <div class="contato-form">
+                    <h3 style="font-family: var(--fonte-titulos); color: var(--azul-principal); margin-bottom: 1.5rem;">Solicite seu orçamento</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Nome completo</label>
+                            <input type="text" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp</label>
+                            <input type="tel" placeholder="(11) 99999-9999" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de celebração</label>
+                            <input type="text" placeholder="Ex: Aniversário, Casamento, Corporativo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Data desejada</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensagem</label>
+                            <textarea placeholder="Conte um pouco sobre sua celebração..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dourado" style="width: 100%;">Enviar Orçamento</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">Juliana<span>Souza</span></a>
+                    <p class="footer-desc">Confeitaria gourmet artesanal. Elegância, carinho e exclusividade em cada doce e bolo que criamos para suas celebrações.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Cardápio</h4>
+                    <ul>
+                        <li><a href="#cardapio">Bolos</a></li>
+                        <li><a href="#cardapio">Doces Gourmet</a></li>
+                        <li><a href="#cardapio">Celebrações</a></li>
+                        <li><a href="#galeria">Galeria</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><a href="mailto:contato@julianasouza.com.br">contato@julianasouza.com.br</a></li>
+                        <li><a href="https://wa.me/5511999999999" target="_blank">(11) 99999-9999</a></li>
+                        <li><a href="#sobre">Sobre a marca</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Juliana Souza — Bolos e Doces Gourmet. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const menuMobile = document.getElementById('menuMobile');
+        const navList = document.getElementById('navList');
+
+        menuMobile.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        // Filtro de categorias do cardápio
+        const categoriaBtns = document.querySelectorAll('.categoria-btn');
+        const produtos = document.querySelectorAll('.produto-card');
+
+        categoriaBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remover active de todos
+                categoriaBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const categoria = btn.getAttribute('data-categoria');
+
+                produtos.forEach(produto => {
+                    if (categoria === 'todos' || produto.getAttribute('data-categoria') === categoria) {
+                        produto.style.display = 'block';
+                        produto.style.animation = 'fadeIn 0.4s ease';
+                    } else {
+                        produto.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Animação simples de entrada
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.produto-card, .depoimento, .sobre-texto, .sobre-imagem').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Form submit
+        document.querySelector('.contato-form form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Obrigado! Sua solicitação foi enviada. Entraremos em contato em breve pelo WhatsApp.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
